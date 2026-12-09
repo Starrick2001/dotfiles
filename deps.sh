@@ -74,14 +74,48 @@ arch_pkg() {
   done
 }
 
+flatpak_app() {
+  local p
+  for p in "$@"; do
+    if flatpak info "$p" >/dev/null 2>&1; then
+      skip "$p" "already installed"
+      continue
+    fi
+    attempt "$p" flatpak install -y --noninteractive flathub "$p"
+  done
+}
+
+aur_pkg() {
+  local p
+  for p in "$@"; do
+    if pacman -Qq "$p" >/dev/null 2>&1; then
+      skip "$p" "already installed"
+      continue
+    fi
+    attempt "$p" yay -S --needed --noconfirm "$p"
+  done
+}
+
 install_arch() {
   attempt "pacman sync" sudo pacman -Sy --noconfirm
   # base-devel is a group, so -Qq can't report it; --needed makes this a no-op.
   attempt "base-devel" sudo pacman -S --needed --noconfirm base-devel
   arch_pkg curl git unzip zip \
     neovim tmux fish zsh yazi lazygit git-delta fastfetch \
-    kitty wezterm ttf-firacode-nerd
+    kitty wezterm ttf-firacode-nerd flatpak
   bootstrap_yay
+  if have yay; then
+    aur_pkg google-chrome
+  else
+    failed "google-chrome (yay unavailable)"
+  fi
+  if have flatpak; then
+    attempt "flathub remote" sudo flatpak remote-add --if-not-exists flathub \
+      https://dl.flathub.org/repo/flathub.flatpakrepo
+    flatpak_app org.telegram.desktop com.spotify.Client
+  else
+    failed "flatpak apps (flatpak unavailable)"
+  fi
 }
 
 # -------------------------------------------------------------------- macOS
