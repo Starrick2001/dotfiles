@@ -10,7 +10,7 @@ failing step never stops the rest; failures are listed at the end.
 
 It installs delta, nvim, fastfetch, FiraCode Nerd Font, kitty, wezterm, yazi,
 lazygit, tmux, fish, oh-my-zsh (+ zsh-autosuggestions, fast-syntax-highlighting),
-nvm, bun, sdkman, autoenv — bootstrapping `yay` / Homebrew if missing — then sets
+nvm, bun, sdkman — bootstrapping `yay` / Homebrew if missing — then sets
 zsh as the login shell.
 
 Override the dotfiles location if needed:

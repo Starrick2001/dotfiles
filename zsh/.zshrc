@@ -70,7 +70,7 @@ ZSH_THEME="kphoen"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git autoenv redis-cli node nvm npm archlinux themes z zsh-autosuggestions fast-syntax-highlighting)
+plugins=(git redis-cli node nvm npm archlinux themes z zsh-autosuggestions fast-syntax-highlighting)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -102,7 +102,6 @@ fi
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-source ~/.autoenv/activate.sh
 
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH

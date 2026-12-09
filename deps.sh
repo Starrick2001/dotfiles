@@ -149,9 +149,6 @@ install_extras() {
   curl_install "sdkman" "$HOME/.sdkman" \
     'curl -fsSL https://get.sdkman.io | bash'
 
-  curl_install "autoenv" "$HOME/.autoenv" \
-    'curl -#fLo- 'https://raw.githubusercontent.com/hyperupcall/autoenv/main/scripts/install.sh' | sh'
-
   local custom="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
   if [ -d "$HOME/.oh-my-zsh" ]; then
     clone "zsh-autosuggestions" https://github.com/zsh-users/zsh-autosuggestions \
